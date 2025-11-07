@@ -1,0 +1,12 @@
+﻿@model Pubs.API.Models.Titleauthor
+@{
+    ViewData["Title"] = "Delete Titleauthor";
+}
+<h1>Delete Titleauthor</h1>
+<h4>Confirm delete</h4>
+<dl class="row"><dt class="col-sm-2">AuId</dt><dd class="col-sm-10">@Model.AuId</dd><dt class="col-sm-2">TitleId</dt><dd class="col-sm-10">@Model.TitleId</dd></dl>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="AuId" />
+    <input type="hidden" asp-for="TitleId" />
+    <button class="btn btn-danger">Delete</button> <a class="btn btn-secondary" href="/Titleauthors">Cancel</a>
+</form>

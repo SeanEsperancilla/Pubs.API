@@ -1,0 +1,46 @@
+﻿@model Pubs.UI.Controllers.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<div class="container">
+    <h1>Dashboard</h1>
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Authors</h5>
+                    <p class="card-text display-6">@Model.AuthorsCount</p>
+                    <a class="btn btn-light btn-sm" href="/Authors">Manage</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Titles</h5>
+                    <p class="card-text display-6">@Model.TitlesCount</p>
+                    <a class="btn btn-light btn-sm" href="/Titles">Manage</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Publishers</h5>
+                    <p class="card-text display-6">@Model.PublishersCount</p>
+                    <a class="btn btn-light btn-sm" href="/Publishers">Manage</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Stores</h5>
+                    <p class="card-text display-6">@Model.StoresCount</p>
+                    <a class="btn btn-light btn-sm" href="/Stores">Manage</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <p><a class="btn btn-secondary" href="/">Back</a></p>
+</div>

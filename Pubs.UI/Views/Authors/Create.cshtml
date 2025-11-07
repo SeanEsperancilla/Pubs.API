@@ -1,0 +1,36 @@
+﻿@model Pubs.API.Models.Author
+@{
+    ViewData["Title"] = "Create Author";
+}
+<h1>Create</h1>
+
+<form asp-action="Create" method="post" class="row g-3">
+    <div class="col-md-6">
+        <label class="form-label">AuId</label>
+        <input class="form-control" asp-for="AuId" />
+        <span asp-validation-for="AuId" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">First name</label>
+        <input class="form-control" asp-for="AuFname" />
+        <span asp-validation-for="AuFname" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Last name</label>
+        <input class="form-control" asp-for="AuLname" />
+        <span asp-validation-for="AuLname" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Phone</label>
+        <input class="form-control" asp-for="Phone" />
+        <span asp-validation-for="Phone" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <button class="btn btn-primary" type="submit">Create</button>
+        <a class="btn btn-secondary" href="/Authors">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

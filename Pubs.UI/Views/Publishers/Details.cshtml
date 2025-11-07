@@ -1,0 +1,14 @@
+﻿@model Pubs.API.Models.Publisher
+@{
+    ViewData["Title"] = "Publisher Details";
+}
+<h1>Publisher</h1>
+<dl class="row">
+    <dt class="col-sm-2">PubId</dt>
+    <dd class="col-sm-10">@Model.PubId</dd>
+    <dt class="col-sm-2">Name</dt>
+    <dd class="col-sm-10">@Model.PubName</dd>
+    <dt class="col-sm-2">City</dt>
+    <dd class="col-sm-10">@Model.City</dd>
+</dl>
+<p><a class="btn btn-secondary" href="/Publishers">Back</a></p>

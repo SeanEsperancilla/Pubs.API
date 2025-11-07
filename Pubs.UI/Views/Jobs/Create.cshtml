@@ -1,0 +1,12 @@
+﻿@model Pubs.API.Models.Job
+@{
+    ViewData["Title"] = "Create Job";
+}
+<h1>Create Job</h1>
+<form asp-action="Create" method="post" class="row g-3">
+    <div class="col-md-6"><label class="form-label">JobDesc</label><input class="form-control" asp-for="JobDesc" /></div>
+    <div class="col-12"><button class="btn btn-primary">Create</button> <a class="btn btn-secondary" href="/Jobs">Cancel</a></div>
+</form>
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

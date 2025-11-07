@@ -1,0 +1,14 @@
+﻿@model Pubs.API.Models.Sale
+@{
+    ViewData["Title"] = "Create Sale";
+}
+<h1>Create Sale</h1>
+<form asp-action="Create" method="post" class="row g-3">
+    <div class="col-md-3"><label class="form-label">StorId</label><input class="form-control" asp-for="StorId" /></div>
+    <div class="col-md-3"><label class="form-label">OrdNum</label><input class="form-control" asp-for="OrdNum" /></div>
+    <div class="col-md-3"><label class="form-label">TitleId</label><input class="form-control" asp-for="TitleId" /></div>
+    <div class="col-12"><button class="btn btn-primary">Create</button> <a class="btn btn-secondary" href="/Sales">Cancel</a></div>
+</form>
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

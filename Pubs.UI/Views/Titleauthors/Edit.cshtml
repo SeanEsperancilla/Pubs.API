@@ -1,0 +1,10 @@
+﻿@model Pubs.API.Models.Titleauthor
+@{
+    ViewData["Title"] = "Edit Titleauthor";
+}
+<h1>Edit Titleauthor</h1>
+<form asp-action="Edit" method="post" class="row g-3">
+    <input type="hidden" asp-for="AuId" />
+    <input type="hidden" asp-for="TitleId" />
+    <div class="col-12"><button class="btn btn-primary">Save</button> <a class="btn btn-secondary" href="/Titleauthors">Cancel</a></div>
+</form>

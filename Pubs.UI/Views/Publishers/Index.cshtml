@@ -1,0 +1,23 @@
+﻿@model IEnumerable<Pubs.API.Models.Publisher>
+@{
+    ViewData["Title"] = "Publishers";
+}
+<h1>Publishers</h1>
+<p><a class="btn btn-primary" href="/Publishers/Create">Create New</a></p>
+<table class="table">
+    <thead><tr><th>PubId</th><th>Name</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var m in Model)
+        {
+            <tr>
+                <td>@m.PubId</td>
+                <td>@m.PubName</td>
+                <td>
+                    <a class="btn btn-sm btn-secondary" href="/Publishers/Details/@m.PubId">Details</a>
+                    <a class="btn btn-sm btn-primary" href="/Publishers/Edit/@m.PubId">Edit</a>
+                    <a class="btn btn-sm btn-danger" href="/Publishers/Delete/@m.PubId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

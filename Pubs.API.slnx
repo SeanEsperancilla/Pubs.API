@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Pubs.API/Pubs.API.csproj" />
+  <Project Path="Pubs.UI/Pubs.UI.csproj" />
+</Solution>
