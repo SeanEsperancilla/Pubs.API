@@ -1,0 +1,12 @@
+﻿@model Pubs.API.Models.PubInfo
+@{
+    ViewData["Title"] = "PubInfo Details";
+}
+<h1>PubInfo</h1>
+<dl class="row">
+    <dt class="col-sm-2">PubId</dt>
+    <dd class="col-sm-10">@Model.PubId</dd>
+    <dt class="col-sm-2">Logo/Notes</dt>
+    <dd class="col-sm-10">@Model.Logo</dd>
+</dl>
+<p><a class="btn btn-secondary" href="/PubInfos">Back</a> <a class="btn btn-primary" href="/PubInfos/Edit/@Model.PubId">Edit</a></p>

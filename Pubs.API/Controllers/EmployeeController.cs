@@ -1,54 +1,68 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Pubs.API.Dto;
 using Pubs.API.Models;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace Pubs.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class EmployeeController : ControllerBase
+    public class EmployeesController : ControllerBase
     {
-        private readonly PubsContext _context;
-        public EmployeeController(PubsContext context) => _context = context;
+        private readonly PubsContext _ctx;
+        private readonly IMapper _mapper;
+
+        public EmployeesController(PubsContext ctx, IMapper mapper)
+        {
+            _ctx = ctx;
+            _mapper = mapper;
+        }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Employee>>> GetAll() =>
-            await _context.Employees.ToListAsync();
-
-        [HttpGet("{id}")]
-        public async Task<ActionResult<Employee>> Get(string id)
+        public async Task<ActionResult<IEnumerable<EmployeeDto>>> GetAll()
         {
-            var entity = await _context.Employees
-                .AsNoTracking()
-                .SingleOrDefaultAsync(e => e.EmpId == id);
-            return entity == null ? NotFound() : entity;
+            var items = await _ctx.Employees.ToListAsync();
+            return Ok(_mapper.Map<IEnumerable<EmployeeDto>>(items));
+        }
+
+        [HttpGet("{id:int}")]
+        public async Task<ActionResult<EmployeeDto>> Get(int id)
+        {
+            var item = await _ctx.Employees.FindAsync(id);
+            if (item == null) return NotFound();
+            return Ok(_mapper.Map<EmployeeDto>(item));
         }
 
         [HttpPost]
-        public async Task<ActionResult<Employee>> Post(Employee model)
+        public async Task<ActionResult<EmployeeDto>> Create([FromBody] EmployeeDto dto)
         {
-            _context.Employees.Add(model);
-            await _context.SaveChangesAsync();
-            return CreatedAtAction(nameof(Get), new { id = model.EmpId }, model);
+            var entity = _mapper.Map<Employee>(dto);
+            _ctx.Employees.Add(entity);
+            await _ctx.SaveChangesAsync();
+            return CreatedAtAction(nameof(Get), new { id = entity.EmpId }, _mapper.Map<EmployeeDto>(entity));
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> Put(string id, Employee model)
+        [HttpPut("{id:int}")]
+        public async Task<IActionResult> Update(int id, [FromBody] EmployeeDto dto)
         {
-            if (id != model.EmpId) return BadRequest();
-            if (!await _context.Employees.AnyAsync(e => e.EmpId == id)) return NotFound();
-            _context.Entry(model).State = EntityState.Modified;
-            await _context.SaveChangesAsync();
+            if (id != dto.EmpId) return BadRequest();
+            var entity = await _ctx.Employees.FindAsync(id);
+            if (entity == null) return NotFound();
+            _mapper.Map(dto, entity);
+            await _ctx.SaveChangesAsync();
             return NoContent();
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(string id)
+        [HttpDelete("{id:int}")]
+        public async Task<IActionResult> Delete(int id)
         {
-            var entity = await _context.Employees.SingleOrDefaultAsync(e => e.EmpId == id);
+            var entity = await _ctx.Employees.FindAsync(id);
             if (entity == null) return NotFound();
-            _context.Employees.Remove(entity);
-            await _context.SaveChangesAsync();
+            _ctx.Employees.Remove(entity);
+            await _ctx.SaveChangesAsync();
             return NoContent();
         }
     }

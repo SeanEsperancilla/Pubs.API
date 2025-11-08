@@ -1,0 +1,17 @@
+﻿@model Pubs.API.Models.PubInfo
+@{
+    ViewData["Title"] = "Delete PubInfo";
+}
+<h1>Delete PubInfo</h1>
+<h4>Confirm delete</h4>
+<dl class="row">
+    <dt class="col-sm-2">PubId</dt>
+    <dd class="col-sm-10">@Model.PubId</dd>
+    <dt class="col-sm-2">Logo/Notes</dt>
+    <dd class="col-sm-10">@Model.Logo</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="PubId" />
+    <button class="btn btn-danger">Delete</button>
+    <a class="btn btn-secondary" href="/PubInfos">Cancel</a>
+</form>

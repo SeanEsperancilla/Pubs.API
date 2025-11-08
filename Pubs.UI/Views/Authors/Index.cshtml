@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Pubs.API.Models.Author>
+﻿@model IEnumerable<Pubs.UI.Models.AuthorViewModel>
 @{
     ViewData["Title"] = "Authors";
 }
@@ -19,8 +19,6 @@
         {
             <tr>
                 <td>@a.AuId</td>
-                <td>@a.AuLname</td>
-                <td>@a.AuFname</td>
                 <td>@a.Phone</td>
                 <td>
                     <a class="btn btn-sm btn-secondary" href="/Authors/Details/@a.AuId">Details</a>

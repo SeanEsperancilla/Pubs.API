@@ -1,0 +1,19 @@
+﻿@model Pubs.API.Models.Sale
+@{
+    ViewData["Title"] = "Sale Details";
+}
+<h1>Sale</h1>
+<dl class="row">
+    <dt class="col-sm-2">StorId</dt>
+    <dd class="col-sm-10">@Model.StorId</dd>
+    <dt class="col-sm-2">OrdNum</dt>
+    <dd class="col-sm-10">@Model.OrdNum</dd>
+    <dt class="col-sm-2">TitleId</dt>
+    <dd class="col-sm-10">@Model.TitleId</dd>
+    <dt class="col-sm-2">Sale Date</dt>
+    <dd class="col-sm-10">@Model.OrdDate</dd>
+</dl>
+<p>
+    <a class="btn btn-secondary" href="/Sales">Back</a>
+    <a class="btn btn-primary" href="/Sales/Edit/@Model.StorId/@Model.OrdNum/@Model.TitleId">Edit</a>
+</p>

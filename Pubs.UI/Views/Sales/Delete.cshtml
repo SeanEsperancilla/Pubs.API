@@ -1,0 +1,21 @@
+﻿@model Pubs.API.Models.Sale
+@{
+    ViewData["Title"] = "Delete Sale";
+}
+<h1>Delete Sale</h1>
+<h4>Confirm delete</h4>
+<dl class="row">
+    <dt class="col-sm-2">StorId</dt>
+    <dd class="col-sm-10">@Model.StorId</dd>
+    <dt class="col-sm-2">OrdNum</dt>
+    <dd class="col-sm-10">@Model.OrdNum</dd>
+    <dt class="col-sm-2">TitleId</dt>
+    <dd class="col-sm-10">@Model.TitleId</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="StorId" />
+    <input type="hidden" asp-for="OrdNum" />
+    <input type="hidden" asp-for="TitleId" />
+    <button class="btn btn-danger">Delete</button>
+    <a class="btn btn-secondary" href="/Sales">Cancel</a>
+</form>

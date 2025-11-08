@@ -1,0 +1,46 @@
+﻿@model Pubs.API.Models.Discount
+@{
+    ViewData["Title"] = "Delete Discount";
+
+    // Find a reasonable discount-like property name and its value via reflection
+    var discountPropNames = new[] { "Discount", "DiscountRate", "DiscountAmt", "Rate", "Amount" };
+    var modelType = Model?.GetType();
+    System.Reflection.PropertyInfo foundProp = null;
+    object foundValue = null;
+    if (modelType != null)
+    {
+        foreach (var name in discountPropNames)
+        {
+            var p = modelType.GetProperty(name, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.IgnoreCase);
+            if (p != null)
+            {
+                foundProp = p;
+                foundValue = p.GetValue(Model);
+                break;
+            }
+        }
+    }
+
+    string DisplayDiscount() => foundProp != null ? (foundValue?.ToString() ?? "0") : "N/A";
+    string HiddenInputName() => foundProp != null ? foundProp.Name : null;
+}
+<h1>Delete Discount</h1>
+<h4>Confirm delete</h4>
+<dl class="row">
+    <dt class="col-sm-2">Type</dt>
+    <dd class="col-sm-10">@Model.Discounttype</dd>
+    <dt class="col-sm-2">StorId</dt>
+    <dd class="col-sm-10">@Model.StorId</dd>
+    <dt class="col-sm-2">Rate</dt>
+    <dd class="col-sm-10">@DisplayDiscount()</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Discounttype" />
+    <input type="hidden" asp-for="StorId" />
+    @if (HiddenInputName() != null)
+    {
+        <input type="hidden" name="@HiddenInputName()" value="@DisplayDiscount()" />
+    }
+    <button class="btn btn-danger">Delete</button>
+    <a class="btn btn-secondary" href="/Discounts">Cancel</a>
+</form>

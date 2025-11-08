@@ -1,6 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Pubs.API.Dto;
 using Pubs.API.Models;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace Pubs.API.Controllers
 {
@@ -8,44 +12,57 @@ namespace Pubs.API.Controllers
     [Route("api/[controller]")]
     public class PublishersController : ControllerBase
     {
-        private readonly PubsContext _context;
-        public PublishersController(PubsContext context) => _context = context;
+        private readonly PubsContext _ctx;
+        private readonly IMapper _mapper;
+
+        public PublishersController(PubsContext ctx, IMapper mapper)
+        {
+            _ctx = ctx;
+            _mapper = mapper;
+        }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Publisher>>> Get() =>
-            await _context.Publishers.ToListAsync();
+        public async Task<ActionResult<IEnumerable<PublisherDto>>> GetAll()
+        {
+            var items = await _ctx.Publishers.ToListAsync();
+            return Ok(_mapper.Map<IEnumerable<PublisherDto>>(items));
+        }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<Publisher>> Get(string id)
+        public async Task<ActionResult<PublisherDto>> Get(string id)
         {
-            var entity = await _context.Publishers.FindAsync(id);
-            return entity == null ? NotFound() : entity;
+            var item = await _ctx.Publishers.FindAsync(id);
+            if (item == null) return NotFound();
+            return Ok(_mapper.Map<PublisherDto>(item));
         }
 
         [HttpPost]
-        public async Task<ActionResult<Publisher>> Post(Publisher publisher)
+        public async Task<ActionResult<PublisherDto>> Create([FromBody] PublisherDto dto)
         {
-            _context.Publishers.Add(publisher);
-            await _context.SaveChangesAsync();
-            return CreatedAtAction(nameof(Get), new { id = publisher.PubId }, publisher);
+            var entity = _mapper.Map<Publisher>(dto);
+            _ctx.Publishers.Add(entity);
+            await _ctx.SaveChangesAsync();
+            return CreatedAtAction(nameof(Get), new { id = entity.PubId }, _mapper.Map<PublisherDto>(entity));
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Put(string id, Publisher publisher)
+        public async Task<IActionResult> Update(string id, [FromBody] PublisherDto dto)
         {
-            if (id != publisher.PubId) return BadRequest();
-            _context.Entry(publisher).State = EntityState.Modified;
-            await _context.SaveChangesAsync();
+            if (id != dto.PubId) return BadRequest();
+            var entity = await _ctx.Publishers.FindAsync(id);
+            if (entity == null) return NotFound();
+            _mapper.Map(dto, entity);
+            await _ctx.SaveChangesAsync();
             return NoContent();
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(string id)
         {
-            var entity = await _context.Publishers.FindAsync(id);
+            var entity = await _ctx.Publishers.FindAsync(id);
             if (entity == null) return NotFound();
-            _context.Publishers.Remove(entity);
-            await _context.SaveChangesAsync();
+            _ctx.Publishers.Remove(entity);
+            await _ctx.SaveChangesAsync();
             return NoContent();
         }
     }

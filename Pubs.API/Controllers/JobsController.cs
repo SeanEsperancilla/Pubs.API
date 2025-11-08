@@ -1,6 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Pubs.API.Dto;
 using Pubs.API.Models;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace Pubs.API.Controllers
 {
@@ -8,44 +12,57 @@ namespace Pubs.API.Controllers
     [Route("api/[controller]")]
     public class JobsController : ControllerBase
     {
-        private readonly PubsContext _context;
-        public JobsController(PubsContext context) => _context = context;
+        private readonly PubsContext _ctx;
+        private readonly IMapper _mapper;
+
+        public JobsController(PubsContext ctx, IMapper mapper)
+        {
+            _ctx = ctx;
+            _mapper = mapper;
+        }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Job>>> Get() =>
-            await _context.Jobs.ToListAsync();
+        public async Task<ActionResult<IEnumerable<JobDto>>> GetAll()
+        {
+            var items = await _ctx.Jobs.ToListAsync();
+            return Ok(_mapper.Map<IEnumerable<JobDto>>(items));
+        }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<Job>> Get(short id)
+        public async Task<ActionResult<JobDto>> Get(string id)
         {
-            var entity = await _context.Jobs.FindAsync(id);
-            return entity == null ? NotFound() : entity;
+            var item = await _ctx.Jobs.FindAsync(id);
+            if (item == null) return NotFound();
+            return Ok(_mapper.Map<JobDto>(item));
         }
 
         [HttpPost]
-        public async Task<ActionResult<Job>> Post(Job job)
+        public async Task<ActionResult<JobDto>> Create([FromBody] JobDto dto)
         {
-            _context.Jobs.Add(job);
-            await _context.SaveChangesAsync();
-            return CreatedAtAction(nameof(Get), new { id = job.JobId }, job);
+            var entity = _mapper.Map<Job>(dto);
+            _ctx.Jobs.Add(entity);
+            await _ctx.SaveChangesAsync();
+            return CreatedAtAction(nameof(Get), new { id = entity.JobId }, _mapper.Map<JobDto>(entity));
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Put(short id, Job job)
+        public async Task<IActionResult> Update(string id, [FromBody] JobDto dto)
         {
-            if (id != job.JobId) return BadRequest();
-            _context.Entry(job).State = EntityState.Modified;
-            await _context.SaveChangesAsync();
+            if (id != dto.JobId) return BadRequest();
+            var entity = await _ctx.Jobs.FindAsync(id);
+            if (entity == null) return NotFound();
+            _mapper.Map(dto, entity);
+            await _ctx.SaveChangesAsync();
             return NoContent();
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(short id)
+        public async Task<IActionResult> Delete(string id)
         {
-            var entity = await _context.Jobs.FindAsync(id);
+            var entity = await _ctx.Jobs.FindAsync(id);
             if (entity == null) return NotFound();
-            _context.Jobs.Remove(entity);
-            await _context.SaveChangesAsync();
+            _ctx.Jobs.Remove(entity);
+            await _ctx.SaveChangesAsync();
             return NoContent();
         }
     }

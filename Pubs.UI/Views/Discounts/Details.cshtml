@@ -1,0 +1,12 @@
+﻿@model Pubs.API.Models.Discount
+@{
+    ViewData["Title"] = "Discount Details";
+}
+<h1>Discount</h1>
+<dl class="row">
+    <dt class="col-sm-2">Type</dt>
+    <dd class="col-sm-10">@Model.Discounttype</dd>
+    <dt class="col-sm-2">StorId</dt>
+    <dd class="col-sm-10">@Model.StorId</dd>
+</dl>
+<p><a class="btn btn-secondary" href="/Discounts">Back</a> <a class="btn btn-primary" href="/Discounts/Edit/@Model.Discounttype/@Model.StorId">Edit</a></p>

@@ -1,6 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Pubs.API.Dto;
 using Pubs.API.Models;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace Pubs.API.Controllers
 {
@@ -8,44 +12,58 @@ namespace Pubs.API.Controllers
     [Route("api/[controller]")]
     public class TitlesController : ControllerBase
     {
-        private readonly PubsContext _context;
-        public TitlesController(PubsContext context) => _context = context;
+        private readonly PubsContext _ctx;
+        private readonly IMapper _mapper;
+
+        public TitlesController(PubsContext ctx, IMapper mapper)
+        {
+            _ctx = ctx;
+            _mapper = mapper;
+        }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Title>>> Get() =>
-            await _context.Titles.ToListAsync();
+        public async Task<ActionResult<IEnumerable<TitleDto>>> GetAll()
+        {
+            var items = await _ctx.Titles.ToListAsync();
+            return Ok(_mapper.Map<IEnumerable<TitleDto>>(items));
+        }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<Title>> Get(string id)
+        public async Task<ActionResult<TitleDto>> Get(string id)
         {
-            var entity = await _context.Titles.FindAsync(id);
-            return entity == null ? NotFound() : entity;
+            var item = await _ctx.Titles.FindAsync(id);
+            if (item == null) return NotFound();
+            return Ok(_mapper.Map<TitleDto>(item));
         }
 
         [HttpPost]
-        public async Task<ActionResult<Title>> Post(Title title)
+        public async Task<ActionResult<TitleDto>> Create([FromBody] TitleDto dto)
         {
-            _context.Titles.Add(title);
-            await _context.SaveChangesAsync();
-            return CreatedAtAction(nameof(Get), new { id = title.TitleId }, title);
+            var entity = _mapper.Map<Title>(dto);
+            _ctx.Titles.Add(entity);
+            await _ctx.SaveChangesAsync();
+            var result = _mapper.Map<TitleDto>(entity);
+            return CreatedAtAction(nameof(Get), new { id = entity.TitleId }, result);
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Put(string id, Title title)
+        public async Task<IActionResult> Update(string id, [FromBody] TitleDto dto)
         {
-            if (id != title.TitleId) return BadRequest();
-            _context.Entry(title).State = EntityState.Modified;
-            await _context.SaveChangesAsync();
+            if (id != dto.TitleId) return BadRequest();
+            var entity = await _ctx.Titles.FindAsync(id);
+            if (entity == null) return NotFound();
+            _mapper.Map(dto, entity);
+            await _ctx.SaveChangesAsync();
             return NoContent();
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(string id)
         {
-            var entity = await _context.Titles.FindAsync(id);
+            var entity = await _ctx.Titles.FindAsync(id);
             if (entity == null) return NotFound();
-            _context.Titles.Remove(entity);
-            await _context.SaveChangesAsync();
+            _ctx.Titles.Remove(entity);
+            await _ctx.SaveChangesAsync();
             return NoContent();
         }
     }

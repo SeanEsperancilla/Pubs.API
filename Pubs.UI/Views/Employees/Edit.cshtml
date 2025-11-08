@@ -1,0 +1,15 @@
+﻿@model Pubs.API.Models.Employee
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+<h1>Edit Employee</h1>
+<form asp-action="Edit" method="post" class="row g-3">
+    <input type="hidden" asp-for="EmpId" />
+    <div class="col-md-4"><label class="form-label">First</label><input class="form-control" asp-for="Fname" /></div>
+    <div class="col-md-4"><label class="form-label">Last</label><input class="form-control" asp-for="Lname" /></div>
+    <div class="col-md-4"><label class="form-label">JobId</label><input class="form-control" asp-for="JobId" /></div>
+    <div class="col-12"><button class="btn btn-primary">Save</button> <a class="btn btn-secondary" href="/Employees">Cancel</a></div>
+</form>
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

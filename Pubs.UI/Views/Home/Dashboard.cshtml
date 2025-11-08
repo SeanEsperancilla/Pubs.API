@@ -1,46 +1,118 @@
-﻿@model Pubs.UI.Controllers.DashboardViewModel
+﻿@model Pubs.UI.Controllers.FullDashboardViewModel
 @{
     ViewData["Title"] = "Dashboard";
 }
-<div class="container">
-    <h1>Dashboard</h1>
+
+<h2>Dashboard</h2>
+
+@if (Model == null)
+{
+    <div class="alert alert-warning">Dashboard data is not available.</div>
+}
+else
+{
     <div class="row">
-        <div class="col-md-3">
-            <div class="card text-white bg-primary mb-3">
+        <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+            <div class="card h-100">
                 <div class="card-body">
-                    <h5 class="card-title">Authors</h5>
-                    <p class="card-text display-6">@Model.AuthorsCount</p>
-                    <a class="btn btn-light btn-sm" href="/Authors">Manage</a>
+                    <h6 class="card-title">Authors</h6>
+                    <p class="card-text display-6">@Model.Authors</p>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card text-white bg-success mb-3">
+
+        <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+            <div class="card h-100">
                 <div class="card-body">
-                    <h5 class="card-title">Titles</h5>
-                    <p class="card-text display-6">@Model.TitlesCount</p>
-                    <a class="btn btn-light btn-sm" href="/Titles">Manage</a>
+                    <h6 class="card-title">Titles</h6>
+                    <p class="card-text display-6">@Model.Titles</p>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card text-white bg-warning mb-3">
+
+        <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+            <div class="card h-100">
                 <div class="card-body">
-                    <h5 class="card-title">Publishers</h5>
-                    <p class="card-text display-6">@Model.PublishersCount</p>
-                    <a class="btn btn-light btn-sm" href="/Publishers">Manage</a>
+                    <h6 class="card-title">Publishers</h6>
+                    <p class="card-text display-6">@Model.Publishers</p>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card text-white bg-info mb-3">
+
+        <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+            <div class="card h-100">
                 <div class="card-body">
-                    <h5 class="card-title">Stores</h5>
-                    <p class="card-text display-6">@Model.StoresCount</p>
-                    <a class="btn btn-light btn-sm" href="/Stores">Manage</a>
+                    <h6 class="card-title">Stores</h6>
+                    <p class="card-text display-6">@Model.Stores</p>
                 </div>
             </div>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="card-title">Sales</h6>
+                    <p class="card-text display-6">@Model.Sales</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="card-title">TitleAuthors</h6>
+                    <p class="card-text display-6">@Model.TitleAuthors</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="card-title">Royscheds</h6>
+                    <p class="card-text display-6">@Model.Royscheds</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="card-title">Discounts</h6>
+                    <p class="card-text display-6">@Model.Discounts</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="card-title">Jobs</h6>
+                    <p class="card-text display-6">@Model.Jobs</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="card-title">PubInfos</h6>
+                    <p class="card-text display-6">@Model.PubInfos</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="card-title">Employees</h6>
+                    <p class="card-text display-6">@Model.Employees</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 mt-3">
+            <a class="btn btn-primary" href="@Url.Action("Index", "Authors")">Manage Authors</a>
         </div>
     </div>
-    <p><a class="btn btn-secondary" href="/">Back</a></p>
-</div>
+}

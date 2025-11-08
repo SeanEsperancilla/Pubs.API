@@ -1,0 +1,12 @@
+﻿@model Pubs.API.Models.Roysched
+@{
+    ViewData["Title"] = "Roysched Details";
+}
+<h1>Roysched</h1>
+<dl class="row">
+    <dt class="col-sm-2">TitleId</dt>
+    <dd class="col-sm-10">@Model.TitleId</dd>
+    <dt class="col-sm-2">Royalty</dt>
+    <dd class="col-sm-10">@Model.Royalty</dd>
+</dl>
+<p><a class="btn btn-secondary" href="/Royscheds">Back</a> <a class="btn btn-primary" href="/Royscheds/Edit/@Model.TitleId">Edit</a></p>

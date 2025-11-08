@@ -1,0 +1,12 @@
+﻿@model Pubs.API.Models.Job
+@{
+    ViewData["Title"] = "Job Details";
+}
+<h1>Job</h1>
+<dl class="row">
+    <dt class="col-sm-2">JobId</dt>
+    <dd class="col-sm-10">@Model.JobId</dd>
+    <dt class="col-sm-2">Description</dt>
+    <dd class="col-sm-10">@Model.JobDesc</dd>
+</dl>
+<p><a class="btn btn-secondary" href="/Jobs">Back</a> <a class="btn btn-primary" href="/Jobs/Edit/@Model.JobId">Edit</a></p>
